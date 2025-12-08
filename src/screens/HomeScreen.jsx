@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 function HomeScreen() {
   const practiceSongs = [
     { id: 'hot-cross-buns', name: 'Hot Cross Buns', difficulty: 'easy' },
-    { id: 'scale-c-major', name: 'Scale - C Major', difficulty: 'easy' },
+    { id: 'scale-concert-bb', name: 'Scale - Concert Bb', difficulty: 'easy' },
     { id: 'jingle-bells', name: 'Jingle Bells', difficulty: 'medium' }
   ];
 

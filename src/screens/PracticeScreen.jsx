@@ -18,18 +18,18 @@ const songs = {
       { key: 'G', duration: 'half' },
     ]
   },
-  'scale-c-major': {
-    name: 'C Major Scale',
+  'scale-concert-bb': {
+    name: 'Scale - Concert Bb',
     difficulty: 'easy',
     notes: [
-      { key: 'D', duration: 'quarter' },
-      { key: 'E', duration: 'quarter' },
-      { key: 'F', duration: 'quarter' },
       { key: 'G', duration: 'quarter' },
       { key: 'A', duration: 'quarter' },
       { key: 'B', duration: 'quarter' },
       { key: 'C', duration: 'quarter' },
-      { key: 'D-high', duration: 'half' },
+      { key: 'D-high', duration: 'quarter' },
+      { key: 'E-high', duration: 'quarter' },
+      { key: 'F-high', duration: 'quarter' },
+      { key: 'G-high', duration: 'half' },
     ]
   },
   'jingle-bells': {
