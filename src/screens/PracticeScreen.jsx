@@ -217,8 +217,16 @@ const noteToFrequency = {
 
 // Initialize synth once
 let synth = null;
+let audioStarted = false;
 
-const getSynth = () => {
+const getSynth = async () => {
+  // Start audio context on first interaction
+  if (!audioStarted) {
+    await Tone.start();
+    audioStarted = true;
+    console.log('Audio context started');
+  }
+
   if (!synth) {
     synth = new Tone.Synth({
       oscillator: {
@@ -229,8 +237,10 @@ const getSynth = () => {
         decay: 0.2,
         sustain: 0.5,
         release: 1
-      }
+      },
+      volume: -10 // Set volume in synth creation
     }).toDestination();
+    console.log('Synth created');
   }
   return synth;
 };
@@ -267,12 +277,8 @@ function PracticeScreen() {
 
   const handlePlayNote = async () => {
     try {
-      await Tone.start(); // Required for browser audio policy
-      const instrument = getSynth();
+      const instrument = await getSynth(); // await the async getSynth
       const frequency = noteToFrequency[currentNote.key] || 'C4';
-
-      // Ensure volume is audible
-      instrument.volume.value = -10; // -10 dB (loud enough to hear)
 
       instrument.triggerAttackRelease(frequency, '0.8');
       console.log('Playing note:', currentNote.key, 'at frequency:', frequency);
@@ -290,13 +296,8 @@ function PracticeScreen() {
     }
 
     try {
-      await Tone.start(); // Required for browser audio policy
+      const instrument = await getSynth(); // await the async getSynth
       setIsPlaying(true);
-
-      const instrument = getSynth();
-
-      // Ensure volume is audible
-      instrument.volume.value = -10; // -10 dB (loud enough to hear)
 
       const speedMultiplier = speed === 'slow' ? 2 : speed === 'fast' ? 0.5 : 1;
 
