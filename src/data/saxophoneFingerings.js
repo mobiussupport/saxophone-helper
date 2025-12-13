@@ -35,9 +35,9 @@ export const saxophoneFingerings = {
       octave: false,
       palm: {}
     },
-    difficulty: 'medium',
+    difficulty: 'hard',
     description: 'Press all main keys + low B key',
-    tips: 'Strong air support needed for low notes.'
+    tips: 'Advanced note - Strong air support needed for low notes.'
   },
   'low-C': {
     name: 'Low C',
@@ -51,9 +51,9 @@ export const saxophoneFingerings = {
       octave: false,
       palm: {}
     },
-    difficulty: 'easy',
+    difficulty: 'hard',
     description: 'Press all main keys + low C key',
-    tips: 'One of the lowest notes. Keep steady air flow.'
+    tips: 'Advanced note - One of the lowest notes. Keep steady air flow and practice after mastering beginner notes.'
   },
 
   // Staff Notes (on the lines and spaces)
