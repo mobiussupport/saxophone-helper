@@ -230,17 +230,21 @@ const getSynth = async () => {
   if (!synth) {
     synth = new Tone.Synth({
       oscillator: {
-        type: 'triangle'
+        type: 'sawtooth' // Sawtooth is louder and clearer than triangle
       },
       envelope: {
-        attack: 0.05,
-        decay: 0.2,
-        sustain: 0.5,
-        release: 1
+        attack: 0.02,
+        decay: 0.1,
+        sustain: 0.8,
+        release: 0.5
       },
-      volume: -10 // Set volume in synth creation
+      volume: 5 // Increase volume to +5 dB (much louder)
     }).toDestination();
-    console.log('Synth created');
+
+    // Set master volume to max
+    Tone.getDestination().volume.value = 0;
+
+    console.log('Synth created with volume:', synth.volume.value);
   }
   return synth;
 };
