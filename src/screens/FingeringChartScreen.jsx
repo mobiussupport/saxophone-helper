@@ -46,6 +46,19 @@ function FingeringChartScreen() {
           </div>
         </div>
 
+        {/* Beginner Guidance */}
+        <div className="card mb-6 bg-gradient-to-r from-green-100 to-blue-100 border-2 border-green-500">
+          <h3 className="text-xl font-bold text-gray-800 mb-3">🌟 Start Here!</h3>
+          <p className="text-gray-700 mb-2">
+            <strong>For Beginners:</strong> Focus on the <span className="px-2 py-1 bg-green-200 text-green-800 font-bold rounded">GREEN</span> notes first.
+            These are the easiest to learn!
+          </p>
+          <p className="text-sm text-gray-600">
+            Once you're comfortable with the green notes, try the <span className="px-2 py-1 bg-yellow-200 text-yellow-800 font-bold rounded">YELLOW</span> notes.
+            Save the <span className="px-2 py-1 bg-red-200 text-red-800 font-bold rounded">RED</span> notes for later when you're more advanced.
+          </p>
+        </div>
+
         {/* Notes Grid */}
         <div className="card mb-6">
           <h2 className="text-2xl font-bold text-gray-800 mb-6">All Notes:</h2>
@@ -77,8 +90,20 @@ function FingeringChartScreen() {
                         {note.noteName}
                       </div>
                       <div>
-                        <h3 className="text-xl font-bold text-gray-800">{note.name}</h3>
+                        <div className="flex items-center gap-2">
+                          <h3 className="text-xl font-bold text-gray-800">{note.name}</h3>
+                          {note.difficulty === 'hard' && (
+                            <span className="px-2 py-1 bg-red-500 text-white text-xs font-bold rounded-full animate-pulse">
+                              ADVANCED
+                            </span>
+                          )}
+                        </div>
                         <p className="text-sm text-gray-600">{note.description}</p>
+                        {note.difficulty === 'hard' && (
+                          <p className="text-xs text-red-600 font-semibold mt-1">
+                            ⚠️ Practice beginner notes first!
+                          </p>
+                        )}
                       </div>
                     </div>
 

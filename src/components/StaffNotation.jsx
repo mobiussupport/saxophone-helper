@@ -11,20 +11,25 @@ function StaffNotation({ highlightedNote, notes = [] }) {
     { name: 'G', line: 4 },
   ];
 
-  // Get note position
+  // Get note position (positions from top: 0=top line F, 4=bottom line E)
   const getNotePosition = (noteKey) => {
     const noteMap = {
-      'G': { position: 4, type: 'line', name: 'G' },
-      'A': { position: 3, type: 'space', name: 'A' },
-      'B': { position: 3, type: 'line', name: 'B' },
-      'C': { position: 2, type: 'space', name: 'C' },
-      'D': { position: 2, type: 'line', name: 'D' },
-      'E': { position: 1, type: 'space', name: 'E' },
-      'F': { position: 1, type: 'line', name: 'F' },
-      'D-high': { position: 2, type: 'line', name: 'D' },
-      'E-high': { position: 1, type: 'space', name: 'E' },
-      'F-high': { position: 1, type: 'line', name: 'F' },
-      'G-high': { position: 0, type: 'above', name: 'G' },
+      // Below staff
+      'low-C': { position: 5.5, type: 'below', name: 'C' },
+      'low-D': { position: 5, type: 'below', name: 'D' },
+      // On staff - counting from TOP (0) to BOTTOM (4)
+      'E': { position: 4, type: 'line', name: 'E' },      // Line 1 (bottom)
+      'F': { position: 3.5, type: 'space', name: 'F' },   // Space 1
+      'G': { position: 3, type: 'line', name: 'G' },      // Line 2
+      'A': { position: 2.5, type: 'space', name: 'A' },   // Space 2
+      'B': { position: 2, type: 'line', name: 'B' },      // Line 3 (middle)
+      'C': { position: 1.5, type: 'space', name: 'C' },   // Space 3
+      'D': { position: 1, type: 'line', name: 'D' },      // Line 4
+      'D-high': { position: 1, type: 'line', name: 'D' }, // Line 4 (same as D)
+      'E-high': { position: 0.5, type: 'space', name: 'E' }, // Space 4
+      'F-high': { position: 0, type: 'line', name: 'F' }, // Line 5 (top)
+      // Above staff
+      'G-high': { position: -0.5, type: 'above', name: 'G' },
       'A-high': { position: -1, type: 'above', name: 'A' },
     };
     return noteMap[noteKey] || noteMap['G'];
@@ -48,6 +53,56 @@ function StaffNotation({ highlightedNote, notes = [] }) {
             style={{ top: `${lineIndex * 40 + 20}px` }}
           />
         ))}
+
+        {/* Ledger Lines for notes above/below staff */}
+        {notePos && (
+          <>
+            {/* Ledger line for G-high (above staff) */}
+            {notePos.position === -0.5 && (
+              <div
+                className="absolute border-t-2 border-gray-800"
+                style={{
+                  top: `${-0.5 * 40 + 20 + 20}px`,
+                  left: '47%',
+                  width: '60px'
+                }}
+              />
+            )}
+            {/* Ledger line for A-high (above staff) - uses same ledger line as G-high */}
+            {notePos.position === -1 && (
+              <div
+                className="absolute border-t-2 border-gray-800"
+                style={{
+                  top: `${-0.5 * 40 + 20 + 20}px`,
+                  left: '47%',
+                  width: '60px'
+                }}
+              />
+            )}
+            {/* Ledger line for low-D (below staff) */}
+            {notePos.position === 5 && (
+              <div
+                className="absolute border-t-2 border-gray-800"
+                style={{
+                  top: `${5 * 40 + 20}px`,
+                  left: '47%',
+                  width: '60px'
+                }}
+              />
+            )}
+            {/* Ledger line for low-C (below staff) - uses same ledger line as low-D */}
+            {notePos.position === 5.5 && (
+              <div
+                className="absolute border-t-2 border-gray-800"
+                style={{
+                  top: `${5 * 40 + 20}px`,
+                  left: '47%',
+                  width: '60px'
+                }}
+              />
+            )}
+          </>
+        )}
 
         {/* Highlighted Note */}
         {notePos && (

@@ -18,18 +18,18 @@ const songs = {
       { key: 'G', duration: 'half' },
     ]
   },
-  'scale-c-major': {
-    name: 'C Major Scale',
+  'scale-concert-bb': {
+    name: 'Scale - Concert Bb',
     difficulty: 'easy',
     notes: [
-      { key: 'D', duration: 'quarter' },
-      { key: 'E', duration: 'quarter' },
-      { key: 'F', duration: 'quarter' },
       { key: 'G', duration: 'quarter' },
       { key: 'A', duration: 'quarter' },
       { key: 'B', duration: 'quarter' },
       { key: 'C', duration: 'quarter' },
-      { key: 'D-high', duration: 'half' },
+      { key: 'D-high', duration: 'quarter' },
+      { key: 'E-high', duration: 'quarter' },
+      { key: 'F-high', duration: 'quarter' },
+      { key: 'G-high', duration: 'half' },
     ]
   },
   'jingle-bells': {
@@ -47,6 +47,151 @@ const songs = {
       { key: 'C', duration: 'quarter' },
       { key: 'D', duration: 'quarter' },
       { key: 'E', duration: 'whole' },
+    ]
+  },
+  'mary-had-little-lamb': {
+    name: 'Mary Had a Little Lamb',
+    difficulty: 'easy',
+    notes: [
+      { key: 'E', duration: 'quarter' },
+      { key: 'D', duration: 'quarter' },
+      { key: 'C', duration: 'quarter' },
+      { key: 'D', duration: 'quarter' },
+      { key: 'E', duration: 'quarter' },
+      { key: 'E', duration: 'quarter' },
+      { key: 'E', duration: 'half' },
+      { key: 'D', duration: 'quarter' },
+      { key: 'D', duration: 'quarter' },
+      { key: 'D', duration: 'half' },
+      { key: 'E', duration: 'quarter' },
+      { key: 'G', duration: 'quarter' },
+      { key: 'G', duration: 'half' },
+    ]
+  },
+  'twinkle-twinkle': {
+    name: 'Twinkle Twinkle Little Star',
+    difficulty: 'easy',
+    notes: [
+      { key: 'C', duration: 'quarter' },
+      { key: 'C', duration: 'quarter' },
+      { key: 'G', duration: 'quarter' },
+      { key: 'G', duration: 'quarter' },
+      { key: 'A', duration: 'quarter' },
+      { key: 'A', duration: 'quarter' },
+      { key: 'G', duration: 'half' },
+      { key: 'F', duration: 'quarter' },
+      { key: 'F', duration: 'quarter' },
+      { key: 'E', duration: 'quarter' },
+      { key: 'E', duration: 'quarter' },
+      { key: 'D', duration: 'quarter' },
+      { key: 'D', duration: 'quarter' },
+      { key: 'C', duration: 'half' },
+    ]
+  },
+  'silent-night': {
+    name: 'Silent Night',
+    difficulty: 'medium',
+    isChristmas: true,
+    notes: [
+      { key: 'G', duration: 'quarter' },
+      { key: 'A', duration: 'eighth' },
+      { key: 'G', duration: 'quarter' },
+      { key: 'E', duration: 'half' },
+      { key: 'G', duration: 'quarter' },
+      { key: 'A', duration: 'eighth' },
+      { key: 'G', duration: 'quarter' },
+      { key: 'E', duration: 'half' },
+      { key: 'D-high', duration: 'quarter' },
+      { key: 'D-high', duration: 'quarter' },
+      { key: 'B', duration: 'half' },
+      { key: 'C', duration: 'quarter' },
+      { key: 'C', duration: 'quarter' },
+      { key: 'G', duration: 'half' },
+    ]
+  },
+  'we-wish-merry-christmas': {
+    name: 'We Wish You a Merry Christmas',
+    difficulty: 'medium',
+    isChristmas: true,
+    notes: [
+      { key: 'G', duration: 'quarter' },
+      { key: 'C', duration: 'quarter' },
+      { key: 'C', duration: 'eighth' },
+      { key: 'D', duration: 'eighth' },
+      { key: 'C', duration: 'eighth' },
+      { key: 'B', duration: 'eighth' },
+      { key: 'A', duration: 'quarter' },
+      { key: 'A', duration: 'quarter' },
+      { key: 'A', duration: 'quarter' },
+      { key: 'D', duration: 'quarter' },
+      { key: 'D', duration: 'eighth' },
+      { key: 'E', duration: 'eighth' },
+      { key: 'D', duration: 'eighth' },
+      { key: 'C', duration: 'eighth' },
+      { key: 'B', duration: 'quarter' },
+      { key: 'G', duration: 'quarter' },
+    ]
+  },
+  'ode-to-joy': {
+    name: 'Ode to Joy',
+    difficulty: 'medium',
+    notes: [
+      { key: 'E', duration: 'quarter' },
+      { key: 'E', duration: 'quarter' },
+      { key: 'F', duration: 'quarter' },
+      { key: 'G', duration: 'quarter' },
+      { key: 'G', duration: 'quarter' },
+      { key: 'F', duration: 'quarter' },
+      { key: 'E', duration: 'quarter' },
+      { key: 'D', duration: 'quarter' },
+      { key: 'C', duration: 'quarter' },
+      { key: 'C', duration: 'quarter' },
+      { key: 'D', duration: 'quarter' },
+      { key: 'E', duration: 'quarter' },
+      { key: 'E', duration: 'quarter' },
+      { key: 'D', duration: 'eighth' },
+      { key: 'D', duration: 'half' },
+    ]
+  },
+  'when-saints': {
+    name: 'When the Saints Go Marching In',
+    difficulty: 'medium',
+    notes: [
+      { key: 'C', duration: 'quarter' },
+      { key: 'E', duration: 'quarter' },
+      { key: 'F', duration: 'quarter' },
+      { key: 'G', duration: 'half' },
+      { key: 'C', duration: 'quarter' },
+      { key: 'E', duration: 'quarter' },
+      { key: 'F', duration: 'quarter' },
+      { key: 'G', duration: 'half' },
+      { key: 'C', duration: 'quarter' },
+      { key: 'E', duration: 'quarter' },
+      { key: 'F', duration: 'quarter' },
+      { key: 'G', duration: 'quarter' },
+      { key: 'E', duration: 'quarter' },
+      { key: 'C', duration: 'quarter' },
+      { key: 'E', duration: 'quarter' },
+      { key: 'D', duration: 'whole' },
+    ]
+  },
+  'amazing-grace': {
+    name: 'Amazing Grace',
+    difficulty: 'medium',
+    notes: [
+      { key: 'C', duration: 'eighth' },
+      { key: 'F', duration: 'quarter' },
+      { key: 'A', duration: 'eighth' },
+      { key: 'F', duration: 'quarter' },
+      { key: 'A', duration: 'quarter' },
+      { key: 'F', duration: 'eighth' },
+      { key: 'D', duration: 'quarter' },
+      { key: 'C', duration: 'eighth' },
+      { key: 'C', duration: 'quarter' },
+      { key: 'A', duration: 'eighth' },
+      { key: 'F', duration: 'quarter' },
+      { key: 'F', duration: 'quarter' },
+      { key: 'E', duration: 'half' },
     ]
   }
 };
@@ -127,18 +272,62 @@ function PracticeScreen() {
                   />
                 ))}
 
+                {/* Ledger Lines for notes above/below staff */}
+                <div className="absolute inset-0 flex items-center gap-8 px-16">
+                  {song.notes.map((note, index) => {
+                    const notePositions = {
+                      'E': 4, 'F': 3.5, 'G': 3, 'A': 2.5, 'B': 2, 'C': 1.5,
+                      'D': 1, 'D-high': 1, 'E-high': 0.5, 'F-high': 0, 'G-high': -0.5
+                    };
+                    const position = notePositions[note.key] || 3;
+
+                    // Only render ledger lines for notes that need them
+                    if (position === -0.5 || position === 0.5) {
+                      return (
+                        <div
+                          key={`ledger-${index}`}
+                          className="relative"
+                          style={{ top: `${position * 30 - 30}px` }}
+                        >
+                          {/* Ledger line for G-high (above staff) */}
+                          {position === -0.5 && (
+                            <div
+                              className="absolute border-t-2 border-gray-800"
+                              style={{
+                                top: '15px',
+                                left: '-20px',
+                                width: '50px'
+                              }}
+                            />
+                          )}
+                        </div>
+                      );
+                    }
+                    return null;
+                  })}
+                </div>
+
                 {/* Notes */}
                 <div className="absolute inset-0 flex items-center gap-8 px-16">
                   {song.notes.map((note, index) => {
                     const noteData = saxophoneFingerings[note.key];
                     const isCurrent = index === currentNoteIndex;
 
-                    // Calculate vertical position based on note
+                    // Calculate vertical position based on note (0=top line, 4=bottom line)
                     const notePositions = {
-                      'G': 4, 'A': 3, 'B': 3, 'C': 2, 'D': 2, 'E': 1, 'F': 1,
-                      'D-high': 2, 'E-high': 1, 'F-high': 1, 'G-high': 0
+                      'E': 4,      // Line 1 (bottom)
+                      'F': 3.5,    // Space 1
+                      'G': 3,      // Line 2
+                      'A': 2.5,    // Space 2
+                      'B': 2,      // Line 3 (middle)
+                      'C': 1.5,    // Space 3
+                      'D': 1,      // Line 4
+                      'D-high': 1, // Line 4
+                      'E-high': 0.5, // Space 4
+                      'F-high': 0,   // Line 5 (top)
+                      'G-high': -0.5 // Above staff
                     };
-                    const position = notePositions[note.key] || 2;
+                    const position = notePositions[note.key] || 3;
 
                     return (
                       <div
