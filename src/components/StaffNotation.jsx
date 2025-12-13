@@ -11,20 +11,25 @@ function StaffNotation({ highlightedNote, notes = [] }) {
     { name: 'G', line: 4 },
   ];
 
-  // Get note position
+  // Get note position (positions from top: 0=top line F, 4=bottom line E)
   const getNotePosition = (noteKey) => {
     const noteMap = {
-      'G': { position: 4, type: 'line', name: 'G' },
-      'A': { position: 3, type: 'space', name: 'A' },
-      'B': { position: 3, type: 'line', name: 'B' },
-      'C': { position: 2, type: 'space', name: 'C' },
-      'D': { position: 2, type: 'line', name: 'D' },
-      'E': { position: 1, type: 'space', name: 'E' },
-      'F': { position: 1, type: 'line', name: 'F' },
-      'D-high': { position: 2, type: 'line', name: 'D' },
-      'E-high': { position: 1, type: 'space', name: 'E' },
-      'F-high': { position: 1, type: 'line', name: 'F' },
-      'G-high': { position: 0, type: 'above', name: 'G' },
+      // Below staff
+      'low-C': { position: 5.5, type: 'below', name: 'C' },
+      'low-D': { position: 5, type: 'below', name: 'D' },
+      // On staff - counting from TOP (0) to BOTTOM (4)
+      'E': { position: 4, type: 'line', name: 'E' },      // Line 1 (bottom)
+      'F': { position: 3.5, type: 'space', name: 'F' },   // Space 1
+      'G': { position: 3, type: 'line', name: 'G' },      // Line 2
+      'A': { position: 2.5, type: 'space', name: 'A' },   // Space 2
+      'B': { position: 2, type: 'line', name: 'B' },      // Line 3 (middle)
+      'C': { position: 1.5, type: 'space', name: 'C' },   // Space 3
+      'D': { position: 1, type: 'line', name: 'D' },      // Line 4
+      'D-high': { position: 1, type: 'line', name: 'D' }, // Line 4 (same as D)
+      'E-high': { position: 0.5, type: 'space', name: 'E' }, // Space 4
+      'F-high': { position: 0, type: 'line', name: 'F' }, // Line 5 (top)
+      // Above staff
+      'G-high': { position: -0.5, type: 'above', name: 'G' },
       'A-high': { position: -1, type: 'above', name: 'A' },
     };
     return noteMap[noteKey] || noteMap['G'];

@@ -133,12 +133,21 @@ function PracticeScreen() {
                     const noteData = saxophoneFingerings[note.key];
                     const isCurrent = index === currentNoteIndex;
 
-                    // Calculate vertical position based on note
+                    // Calculate vertical position based on note (0=top line, 4=bottom line)
                     const notePositions = {
-                      'G': 4, 'A': 3, 'B': 3, 'C': 2, 'D': 2, 'E': 1, 'F': 1,
-                      'D-high': 2, 'E-high': 1, 'F-high': 1, 'G-high': 0
+                      'E': 4,      // Line 1 (bottom)
+                      'F': 3.5,    // Space 1
+                      'G': 3,      // Line 2
+                      'A': 2.5,    // Space 2
+                      'B': 2,      // Line 3 (middle)
+                      'C': 1.5,    // Space 3
+                      'D': 1,      // Line 4
+                      'D-high': 1, // Line 4
+                      'E-high': 0.5, // Space 4
+                      'F-high': 0,   // Line 5 (top)
+                      'G-high': -0.5 // Above staff
                     };
-                    const position = notePositions[note.key] || 2;
+                    const position = notePositions[note.key] || 3;
 
                     return (
                       <div
