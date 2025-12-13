@@ -127,6 +127,41 @@ function PracticeScreen() {
                   />
                 ))}
 
+                {/* Ledger Lines for notes above/below staff */}
+                <div className="absolute inset-0 flex items-center gap-8 px-16">
+                  {song.notes.map((note, index) => {
+                    const notePositions = {
+                      'E': 4, 'F': 3.5, 'G': 3, 'A': 2.5, 'B': 2, 'C': 1.5,
+                      'D': 1, 'D-high': 1, 'E-high': 0.5, 'F-high': 0, 'G-high': -0.5
+                    };
+                    const position = notePositions[note.key] || 3;
+
+                    // Only render ledger lines for notes that need them
+                    if (position === -0.5 || position === 0.5) {
+                      return (
+                        <div
+                          key={`ledger-${index}`}
+                          className="relative"
+                          style={{ top: `${position * 30 - 30}px` }}
+                        >
+                          {/* Ledger line for G-high (above staff) */}
+                          {position === -0.5 && (
+                            <div
+                              className="absolute border-t-2 border-gray-800"
+                              style={{
+                                top: '15px',
+                                left: '-20px',
+                                width: '50px'
+                              }}
+                            />
+                          )}
+                        </div>
+                      );
+                    }
+                    return null;
+                  })}
+                </div>
+
                 {/* Notes */}
                 <div className="absolute inset-0 flex items-center gap-8 px-16">
                   {song.notes.map((note, index) => {

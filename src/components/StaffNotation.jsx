@@ -54,6 +54,56 @@ function StaffNotation({ highlightedNote, notes = [] }) {
           />
         ))}
 
+        {/* Ledger Lines for notes above/below staff */}
+        {notePos && (
+          <>
+            {/* Ledger line for G-high (above staff) */}
+            {notePos.position === -0.5 && (
+              <div
+                className="absolute border-t-2 border-gray-800"
+                style={{
+                  top: `${-0.5 * 40 + 20 + 20}px`,
+                  left: '47%',
+                  width: '60px'
+                }}
+              />
+            )}
+            {/* Ledger line for A-high (above staff) - uses same ledger line as G-high */}
+            {notePos.position === -1 && (
+              <div
+                className="absolute border-t-2 border-gray-800"
+                style={{
+                  top: `${-0.5 * 40 + 20 + 20}px`,
+                  left: '47%',
+                  width: '60px'
+                }}
+              />
+            )}
+            {/* Ledger line for low-D (below staff) */}
+            {notePos.position === 5 && (
+              <div
+                className="absolute border-t-2 border-gray-800"
+                style={{
+                  top: `${5 * 40 + 20}px`,
+                  left: '47%',
+                  width: '60px'
+                }}
+              />
+            )}
+            {/* Ledger line for low-C (below staff) - uses same ledger line as low-D */}
+            {notePos.position === 5.5 && (
+              <div
+                className="absolute border-t-2 border-gray-800"
+                style={{
+                  top: `${5 * 40 + 20}px`,
+                  left: '47%',
+                  width: '60px'
+                }}
+              />
+            )}
+          </>
+        )}
+
         {/* Highlighted Note */}
         {notePos && (
           <div
