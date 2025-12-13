@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { saxophoneFingerings } from '../data/saxophoneFingerings';
 import SaxophoneKeyDiagram from '../components/SaxophoneKeyDiagram';
+import * as Tone from 'tone';
 
 // Sample song data
 const songs = {
@@ -196,6 +197,44 @@ const songs = {
   }
 };
 
+// Map note keys to concert pitches (alto sax sounds a major 6th below written)
+const noteToFrequency = {
+  'low-C': 'Eb3',
+  'low-D': 'F3',
+  'E': 'G3',
+  'F': 'Ab3',
+  'G': 'Bb3',
+  'A': 'C4',
+  'B': 'D4',
+  'C': 'Eb4',
+  'D': 'F4',
+  'D-high': 'F4',
+  'E-high': 'G4',
+  'F-high': 'Ab4',
+  'G-high': 'Bb4',
+  'A-high': 'C5'
+};
+
+// Initialize synth once
+let synth = null;
+
+const getSynth = () => {
+  if (!synth) {
+    synth = new Tone.Synth({
+      oscillator: {
+        type: 'triangle'
+      },
+      envelope: {
+        attack: 0.05,
+        decay: 0.2,
+        sustain: 0.5,
+        release: 1
+      }
+    }).toDestination();
+  }
+  return synth;
+};
+
 function PracticeScreen() {
   const { songId } = useParams();
   const song = songs[songId] || songs['hot-cross-buns'];
@@ -208,6 +247,16 @@ function PracticeScreen() {
   const currentNote = song.notes[currentNoteIndex];
   const currentNoteData = saxophoneFingerings[currentNote.key];
 
+  useEffect(() => {
+    // Cleanup synth on unmount
+    return () => {
+      if (synth) {
+        synth.dispose();
+        synth = null;
+      }
+    };
+  }, []);
+
   const handlePrevNote = () => {
     setCurrentNoteIndex(Math.max(0, currentNoteIndex - 1));
   };
@@ -216,15 +265,55 @@ function PracticeScreen() {
     setCurrentNoteIndex(Math.min(song.notes.length - 1, currentNoteIndex + 1));
   };
 
-  const handlePlayNote = () => {
-    // TODO: Implement with Tone.js
-    console.log('Playing note:', currentNote.key);
+  const handlePlayNote = async () => {
+    await Tone.start(); // Required for browser audio policy
+    const instrument = getSynth();
+    const frequency = noteToFrequency[currentNote.key] || 'C4';
+    instrument.triggerAttackRelease(frequency, '0.5');
   };
 
-  const handlePlayAll = () => {
-    // TODO: Implement with Tone.js
-    setIsPlaying(!isPlaying);
-    console.log('Playing all notes');
+  const handlePlayAll = async () => {
+    if (isPlaying) {
+      setIsPlaying(false);
+      Tone.Transport.stop();
+      return;
+    }
+
+    await Tone.start(); // Required for browser audio policy
+    setIsPlaying(true);
+
+    const instrument = getSynth();
+    const speedMultiplier = speed === 'slow' ? 2 : speed === 'fast' ? 0.5 : 1;
+
+    // Create a sequence
+    let noteIndex = 0;
+    const playSequence = () => {
+      if (noteIndex >= song.notes.length) {
+        setIsPlaying(false);
+        if (loopMode) {
+          noteIndex = 0;
+          setTimeout(playSequence, 500 * speedMultiplier);
+        }
+        return;
+      }
+
+      setCurrentNoteIndex(noteIndex);
+      const note = song.notes[noteIndex];
+      const frequency = noteToFrequency[note.key] || 'C4';
+
+      // Duration based on note type
+      const baseDuration = note.duration === 'whole' ? 2 :
+                          note.duration === 'half' ? 1 :
+                          note.duration === 'quarter' ? 0.5 : 0.25;
+      const duration = baseDuration * speedMultiplier;
+
+      instrument.triggerAttackRelease(frequency, duration);
+
+      noteIndex++;
+      setTimeout(playSequence, (duration + 0.1) * 1000);
+    };
+
+    playSequence();
   };
 
   return (
