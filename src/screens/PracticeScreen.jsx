@@ -266,10 +266,20 @@ function PracticeScreen() {
   };
 
   const handlePlayNote = async () => {
-    await Tone.start(); // Required for browser audio policy
-    const instrument = getSynth();
-    const frequency = noteToFrequency[currentNote.key] || 'C4';
-    instrument.triggerAttackRelease(frequency, '0.5');
+    try {
+      await Tone.start(); // Required for browser audio policy
+      const instrument = getSynth();
+      const frequency = noteToFrequency[currentNote.key] || 'C4';
+
+      // Ensure volume is audible
+      instrument.volume.value = -10; // -10 dB (loud enough to hear)
+
+      instrument.triggerAttackRelease(frequency, '0.8');
+      console.log('Playing note:', currentNote.key, 'at frequency:', frequency);
+    } catch (error) {
+      console.error('Error playing note:', error);
+      alert('Audio playback failed. Please try clicking again.');
+    }
   };
 
   const handlePlayAll = async () => {
@@ -279,41 +289,52 @@ function PracticeScreen() {
       return;
     }
 
-    await Tone.start(); // Required for browser audio policy
-    setIsPlaying(true);
+    try {
+      await Tone.start(); // Required for browser audio policy
+      setIsPlaying(true);
 
-    const instrument = getSynth();
-    const speedMultiplier = speed === 'slow' ? 2 : speed === 'fast' ? 0.5 : 1;
+      const instrument = getSynth();
 
-    // Create a sequence
-    let noteIndex = 0;
-    const playSequence = () => {
-      if (noteIndex >= song.notes.length) {
-        setIsPlaying(false);
-        if (loopMode) {
-          noteIndex = 0;
-          setTimeout(playSequence, 500 * speedMultiplier);
+      // Ensure volume is audible
+      instrument.volume.value = -10; // -10 dB (loud enough to hear)
+
+      const speedMultiplier = speed === 'slow' ? 2 : speed === 'fast' ? 0.5 : 1;
+
+      // Create a sequence
+      let noteIndex = 0;
+      const playSequence = () => {
+        if (noteIndex >= song.notes.length) {
+          setIsPlaying(false);
+          if (loopMode) {
+            noteIndex = 0;
+            setTimeout(playSequence, 500 * speedMultiplier);
+          }
+          return;
         }
-        return;
-      }
 
-      setCurrentNoteIndex(noteIndex);
-      const note = song.notes[noteIndex];
-      const frequency = noteToFrequency[note.key] || 'C4';
+        setCurrentNoteIndex(noteIndex);
+        const note = song.notes[noteIndex];
+        const frequency = noteToFrequency[note.key] || 'C4';
 
-      // Duration based on note type
-      const baseDuration = note.duration === 'whole' ? 2 :
-                          note.duration === 'half' ? 1 :
-                          note.duration === 'quarter' ? 0.5 : 0.25;
-      const duration = baseDuration * speedMultiplier;
+        // Duration based on note type
+        const baseDuration = note.duration === 'whole' ? 2 :
+                            note.duration === 'half' ? 1 :
+                            note.duration === 'quarter' ? 0.5 : 0.25;
+        const duration = baseDuration * speedMultiplier;
 
-      instrument.triggerAttackRelease(frequency, duration);
+        console.log(`Playing note ${noteIndex + 1}: ${note.key} (${frequency}) for ${duration}s`);
+        instrument.triggerAttackRelease(frequency, duration);
 
-      noteIndex++;
-      setTimeout(playSequence, (duration + 0.1) * 1000);
-    };
+        noteIndex++;
+        setTimeout(playSequence, (duration + 0.1) * 1000);
+      };
 
-    playSequence();
+      playSequence();
+    } catch (error) {
+      console.error('Error playing song:', error);
+      setIsPlaying(false);
+      alert('Audio playback failed. Please try again.');
+    }
   };
 
   return (
