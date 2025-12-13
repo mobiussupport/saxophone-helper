@@ -114,6 +114,19 @@ function HomeScreen() {
               </div>
             </div>
           </Link>
+
+          {/* Help & Learning Center */}
+          <Link to="/help" className="block">
+            <div className="card hover:scale-105 cursor-pointer bg-gradient-to-r from-cyan-500 to-blue-600 text-white">
+              <div className="flex items-center gap-4">
+                <div className="text-5xl">📚</div>
+                <div>
+                  <h2 className="text-2xl font-bold mb-1">Help & Learning</h2>
+                  <p className="text-cyan-100">Reed care, embouchure, fingering tips & more!</p>
+                </div>
+              </div>
+            </div>
+          </Link>
         </div>
 
         {/* Footer Encouragement */}
